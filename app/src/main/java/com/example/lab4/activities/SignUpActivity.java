@@ -79,7 +79,8 @@ public class SignUpActivity extends AppCompatActivity {
         // Post to Firebase
         FirebaseFirestore database = FirebaseFirestore.getInstance();
         HashMap<String, String> user = new HashMap<>();
-        user.put(Constants.KEY_NAME,binding.inputName.getText().toString());
+        user.put(Constants.KEY_FIRST_NAME,binding.inputFirstName.getText().toString());
+        user.put(Constants.KEY_LAST_NAME,binding.inputLastName.getText().toString());
         user.put(Constants.KEY_EMAIL,binding.inputEmail.getText().toString());
         user.put(Constants.KEY_PASSWORD,binding.inputPassword.getText().toString());
 
@@ -91,7 +92,8 @@ public class SignUpActivity extends AppCompatActivity {
                     loading(false);
                     
                     preferenceManager.putBoolean(Constants.KEY_IS_SIGNED_IN,true);
-                    preferenceManager.putString(Constants.KEY_NAME,binding.inputName.getText().toString());
+                    preferenceManager.putString(Constants.KEY_FIRST_NAME,binding.inputFirstName.getText().toString());
+                    preferenceManager.putString(Constants.KEY_LAST_NAME,binding.inputLastName.getText().toString());
                     preferenceManager.putString(Constants.KEY_IMAGE,encodeImage);
 
                     Intent intent = new Intent(getApplicationContext(), MainActivity.class);
@@ -142,12 +144,11 @@ public class SignUpActivity extends AppCompatActivity {
 
 
     private Boolean isValidateSignUpDetails(){
-        if (encodeImage == null){
-            showToast("Please select your image");
+        if (binding.inputFirstName.getText().toString().trim().isEmpty()) {
+            showToast("Please Enter your First Name");
             return false;
-        }
-        if (binding.inputName.getText().toString().trim().isEmpty()){
-            showToast("Please Enter your Name");
+        } else if (binding.inputLastName.getText().toString().trim().isEmpty()){
+            showToast("Please Enter your Last Name");
             return false;
         } else if (binding.inputEmail.getText().toString().trim().isEmpty()){
             showToast("Please Enter your Email");
@@ -163,6 +164,9 @@ public class SignUpActivity extends AppCompatActivity {
             return false;
         } else if (!binding.inputPassword.getText().toString().equals(binding.inputPasswordConfirm.getText().toString())) {
             showToast("Please ensure your Password and Password confirmation match");
+            return false;
+        } else if (encodeImage == null){
+            showToast("Please select your image");
             return false;
         }else{
             return true;
