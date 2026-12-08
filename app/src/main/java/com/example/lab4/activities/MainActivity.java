@@ -39,6 +39,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void setListeners(){
         binding.imagesSignOut.setOnClickListener(v -> signOut());
+
+        binding.fabNewChat.setOnClickListener(v ->
+                startActivity(new Intent(getApplicationContext(), UserActivity.class)));
     }
     private void loadUserDetails(){
         binding.textName.setText(preferenceManager.getString(Constants.KEY_FIRST_NAME));
